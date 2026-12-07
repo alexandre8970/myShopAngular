@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Women's SingleTrack L/S Print Tee - Endura Purple</title>
+    <script src="womens-singletrack-l-s-print-tee-endura-purple-re6267enp_data/s9f5e2762wb720532ap19708c42m93b2bec3m_umkv.js"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+// --- Fuse Fabric's own GTM container ---
+
+// --- Early return: only run on checkout pages ---
+// Shopify always loads the pixel on every page. We bail out immediately on non-checkout
+// pages so GTM is never injected into the sandbox and no events are tracked.
+// On non-checkout pages, all tracking is handled by the main-thread GTM in gtm.liquid.
+const pageUrl = init.context?.document?.location?.href || '';
+if (!pageUrl.includes('/checkouts/')) return;
+
+
+// Load DMPG agency GTM container (GTM-5BM5RCTZ).
+// Uses init.context to read the real page hostname (not the sandbox iframe's host).
+// Staging uses gtm_auth/gtm_preview params for the DMPG staging environment.
+const host = init.context?.document?.location?.hostname || '';
+if(host.includes('staging')) {
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl+'&gtm_auth=DlWiG1nWLN8h8jNOB2h_hA&gtm_preview=env-112&gtm_cookies_win=x';f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5BM5RCTZ');
+} else {
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5BM5RCTZ');
+}
+
+
+// --- DataLayer & gtag helper ---
+// Ensures the dataLayer array exists on the sandbox's window.
+// gtag() is a convenience wrapper — calling gtag('consent', 'update', {...}) is equivalent
+// to dataLayer.push(['consent', 'update', {...}]). Used specifically for Google Consent Mode commands.
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+
+// --- Locale from checkout URL ---
+// init.data.shop.countryCode is the STORE's primary country (e.g. GB), not the buyer's
+// market country. The buyer's locale is encoded in the checkout URL path as the last
+// segment: /checkouts/cn/{token}/{lang}-{country} (e.g. /de-at → language de, country AT).
+// We parse this to get the actual market locale.
+const checkoutPath = init.context?.document?.location?.pathname || '';
+const localeMatch = checkoutPath.match(/\/([a-z]{2})-([a-z]{2})(?:\?|$)/);
+const buyerLanguage = localeMatch ? localeMatch[1] : (init.data?.shop?.language || 'en');
+const buyerCountry = localeMatch ? localeMatch[2].toUpperCase() : (init.data?.shop?.countryCode || 'GB');
+const buyerLocale = localeMatch ? `${localeMatch[1]}-${localeMatch[2].toUpperCase()}` : (init.context?.navigator?.language || `${buyerLanguage}-${buyerCountry}`);
+
+// --- Initial page data push ---
+// Pushes a snapshot of page-level and user-level context into the dataLayer as soon as
+// the pixel initialises. This gives GTM tags immediate access to this data without
+// waiting for a specific event.
+// Data sources:
+//   init.context.document.* — snapshot of the real page URL, title, referrer (top frame, not iframe)
+//   init.data.customer      — Shopify customer object (null if not logged in, hence ?.)
+//   init.data.shop          — Shopify shop metadata (country, name, language)
+//   checkoutPath            — buyer's locale parsed from checkout URL (market-aware)
+dataLayer.push({ 
+  event: 'initial_data',
+  login_status: init.data.customer?.id ? 'logged_in' : 'guest',
+  page_location: init.context.document.location.href,
+  page_path: init.context.document.location.pathname,
+  page_referrer: init.context.document.referrer,
+  page_title: init.context.document.title,
+  site_country: buyerCountry,
+  site_domain: init.context.document.location.hostname,
+  site_language: buyerLocale,
+  site_locale: buyerLocale,
+  site_name: init.data.shop.name,
+  user_id: init.data.customer?.id,
+  user_type: init.data.customer?.id ? 'registered' : 'guest',
+});
+
+// --- Google Consent Mode v2 — default state ---
+// Sets all four consent categories to 'denied' initially. This is required for
+// Consent Mode v2 (mandatory in EU/EEA). Tags won't fire until consent given.
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'analytics_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+});
+
+// --- Consent helper ---
+// Normalises the consent object from either format Shopify may provide:
+//   - Web Pixel documented format: { marketingAllowed: boolean, analyticsProcessingAllowed: boolean, ... }
+//   - currentVisitorConsent format: { marketing: 'yes'|'no'|'', analytics: 'yes'|'no'|'', ... }
+function isConsentGranted(consentObj, booleanKey, stringKey) {
+  if (consentObj[booleanKey] !== undefined) return !!consentObj[booleanKey];
+  if (consentObj[stringKey] !== undefined) return consentObj[stringKey] === 'yes';
+  return false;
+}
+
+function getConsentState(consentObj) {
+  return {
+    'ad_storage': isConsentGranted(consentObj, 'marketingAllowed', 'marketing') ? 'granted' : 'denied',
+    'analytics_storage': isConsentGranted(consentObj, 'analyticsProcessingAllowed', 'analytics') ? 'granted' : 'denied',
+    'ad_user_data': isConsentGranted(consentObj, 'marketingAllowed', 'marketing') ? 'granted' : 'denied',
+    'ad_personalization': isConsentGranted(consentObj, 'marketingAllowed', 'marketing') ? 'granted' : 'denied',
+  };
+}
+
+// --- Google Consent Mode v2 — apply current state ---
+// Immediately updates consent based on what the customer has already accepted (e.g. from
+// a previous visit). init.customerPrivacy is a snapshot from Shopify's Customer Privacy API.
+let customerPrivacyStatus = init.customerPrivacy;
+if (customerPrivacyStatus) {
+  gtag('consent', 'update', getConsentState(customerPrivacyStatus));
+}
+
+// --- Google Consent Mode v2 — live consent updates ---
+// Listens for real-time consent changes (e.g. when the customer clicks 'Accept' on the
+// cookie banner). When consent changes:
+//   1. Updates the customerPrivacyStatus variable
+//   2. Sends gtag('consent', 'update', ...) — GTM re-evaluates which tags can fire
+//   3. Pushes a 'consent_updated' event — GTM tags can use this as a trigger
+api.customerPrivacy.subscribe('visitorConsentCollected', (event) => {
+  customerPrivacyStatus = event.customerPrivacy;
+
+  const consentState = getConsentState(customerPrivacyStatus);
+  gtag('consent', 'update', consentState);
+  window.dataLayer.push({ event: 'consent_updated', ...consentState });
+});
+
+// --- Event subscription helper ---
+// Wraps every analytics.subscribe() call in a try-catch so that an error in one
+// event handler doesn't crash other handlers.
+// `analytics` is a global provided by Shopify in the lax sandbox — it gives access
+// to the customer events bus. analytics.subscribe(eventName, callback) registers a
+// listener for a specific Shopify event (standard or custom).
+function handleSubscribe(eventName, handler) {
+  analytics.subscribe(eventName, (event) => {
+    try {
+      handler(event);
+    } catch (error) {
+      console.error(`Error in ${eventName} event:`, error);
+    }
+  });
+}
+
+// =============================================
+// CHECKOUT EVENTS — standard Shopify events that fire automatically during checkout.
+// No Shopify.analytics.publish() needed — the platform emits these.
+// Storefront interaction events (menu_navigation, newsletter_sign_up, quick_buy,
+// filter_interaction) have been migrated to the main-thread GTM (gtm.liquid)
+// via analytics:* CustomEvent listeners. They no longer need the pixel relay.
+// =============================================
+
+handleSubscribe("checkout_completed", (event) => {
+  window.dataLayer.push({ 'products': null });
+  window.dataLayer.push({
+    event: 'checkout_completed',
+    page_location: event.context.document.location.href,
+    page_path: event.context.document.location.pathname,
+    page_referrer: event.context.document.referrer,
+    page_title: event.context.document.title,
+    user_email: event.data.checkout.email,
+    transaction_id: event.data.checkout.order.id,
+    currency: event.data.checkout.currencyCode,
+    total_price: event.data.checkout.totalPrice.amount,
+    subtotal_price: event.data.checkout.subtotalPrice.amount,
+    tax: event.data.checkout.totalTax.amount,
+    shipping: event.data.checkout.shippingLine.price.amount,
+    shipping_tier: event.data.checkout.delivery.selectedDeliveryOptions[0].title,
+    discounts: event.data.checkout.discountApplications,
+    discount: event.data.checkout.discountsAmount.amount,
+    payment_type: event.data.checkout.transactions?.[0]?.paymentMethod,
+    user_email_marketing: event.data.checkout.buyerAcceptsEmailMarketing,
+    user_sms_marketing: event.data.checkout.buyerAcceptsSmsMarketing,
+    products: event.data.checkout.lineItems,
+  });
+});
+
+handleSubscribe('payment_info_submitted', (event) => {
+  window.dataLayer.push({products: null});
+  window.dataLayer.push({
+    event: 'payment_info_submitted',
+    page_location: event.context.document.location.href,
+    page_path: event.context.document.location.pathname,
+    page_referrer: event.context.document.referrer,
+    page_title: event.context.document.title,
+    currency: event.data.checkout.currencyCode,
+    total_price: event.data.checkout.totalPrice.amount,
+    subtotal_price: event.data.checkout.subtotalPrice.amount,
+    discounts: event.data.checkout.discountApplications,
+    discount: event.data.checkout.discountsAmount.amount,
+    products: event.data.checkout.lineItems,
+    user_email_marketing: event.data.checkout.buyerAcceptsEmailMarketing,
+    user_sms_marketing: event.data.checkout.buyerAcceptsSmsMarketing,
+    payment_type: event.data.checkout.transactions?.[0]?.paymentMethod
+  });
+});
+
+handleSubscribe("checkout_shipping_info_submitted", (event) => {
+  window.dataLayer.push({ 'products': null });
+  window.dataLayer.push({
+    event: 'checkout_shipping_info_submitted',
+    page_location: event.context.document.location.href,
+    page_path: event.context.document.location.pathname,
+    page_referrer: event.context.document.referrer,
+    page_title: event.context.document.title,
+    currency: event.data.checkout.currencyCode,
+    total_price: event.data.checkout.totalPrice.amount,
+    subtotal_price: event.data.checkout.subtotalPrice.amount,
+    discounts: event.data.checkout.discountApplications,
+    discount: event.data.checkout.discountsAmount.amount,
+    products: event.data.checkout.lineItems,
+    shipping_tier: event.data.checkout.delivery.selectedDeliveryOptions[0].title,
+    user_email_marketing: event.data.checkout.buyerAcceptsEmailMarketing,
+    user_sms_marketing: event.data.checkout.buyerAcceptsSmsMarketing,
+  });
+});
+
+handleSubscribe("checkout_address_info_submitted", (event) => {
+  window.dataLayer.push({ 'products': null });
+  window.dataLayer.push({
+    event: "checkout_address_info_submitted",
+    page_location: event.context.document.location.href,
+    page_path: event.context.document.location.pathname,
+    page_referrer: event.context.document.referrer,
+    page_title: event.context.document.title,
+    currency: event.data.checkout.currencyCode,
+    total_price: event.data.checkout.totalPrice.amount,
+    subtotal_price: event.data.checkout.subtotalPrice.amount,
+    discounts: event.data.checkout.discountApplications,
+    discount: event.data.checkout.discountsAmount.amount,
+    products: event.data.checkout.lineItems,
+    user_email_marketing: event.data.checkout.buyerAcceptsEmailMarketing,
+    user_sms_marketing: event.data.checkout.buyerAcceptsSmsMarketing,
+  });
+});
+
+handleSubscribe("checkout_contact_info_submitted", (event) => {
+  window.dataLayer.push({ 'products': null });
+  window.dataLayer.push({
+    event: 'checkout_contact_info_submitted',
+    page_location: event.context.document.location.href,
+    page_path: event.context.document.location.pathname,
+    page_referrer: event.context.document.referrer,
+    page_title: event.context.document.title,
+    currency: event.data.checkout.currencyCode,
+    total_price: event.data.checkout.totalPrice.amount,
+    subtotal_price: event.data.checkout.subtotalPrice.amount,
+    discounts: event.data.checkout.discountApplications,
+    discount: event.data.checkout.discountsAmount.amount,
+    products: event.data.checkout.lineItems,
+    user_email_marketing: event.data.checkout.buyerAcceptsEmailMarketing,
+    user_sms_marketing: event.data.checkout.buyerAcceptsSmsMarketing,
+  });
+});
+
+handleSubscribe("checkout_started", (event) => {
+  window.dataLayer.push({ 'products': null });
+  window.dataLayer.push({
+    event: 'checkout_started',
+    page_location: event.context.document.location.href,
+    page_path: event.context.document.location.pathname,
+    page_referrer: event.context.document.referrer,
+    page_title: event.context.document.title,
+    currency: event.data.checkout.currencyCode,
+    total_price: event.data.checkout.totalPrice.amount,
+    subtotal_price: event.data.checkout.subtotalPrice.amount,
+    discounts: event.data.checkout.discountApplications,
+    discount: event.data.checkout.discountsAmount.amount,
+    products: event.data.checkout.lineItems,
+    user_email_marketing: event.data.checkout.buyerAcceptsEmailMarketing,
+    user_sms_marketing: event.data.checkout.buyerAcceptsSmsMarketing,
+  });
+});
+
+// --- Second checkout_completed handler ---
+// A duplicate subscription to checkout_completed that pushes the same data under a
+// different event name ('coupon_code'). Used for a separate GTM trigger that specifically
+// tracks coupon/discount code usage. Multiple subscribers to the same event is valid.
+handleSubscribe("checkout_completed", (event) => {
+  window.dataLayer.push({
+    event: "coupon_code",
+    timestamp: event.timestamp,
+    id: event.id,
+    token: event.data?.checkout?.token,
+    url: event.context.document.location.href,
+    client_id: event.clientId,
+    currency: event.data?.checkout?.currencyCode,
+    coupon: event.data?.checkout?.discountApplications?.[0]?.code,
+    discount_value: event.data?.checkout?.discountsAmount?.amount,
+    data: event.data,
+    user_email_marketing: event.data.checkout.buyerAcceptsEmailMarketing,
+    user_sms_marketing: event.data.checkout.buyerAcceptsSmsMarketing,
+  });
+});
+
+handleSubscribe("page_viewed", (event) => {
+  window.dataLayer.push({
+    event: "page_viewed",
+    page_location: event.context.document.location.href,
+    page_path: event.context.document.location.pathname,
+    page_title: event.context.document.title,
+    page_referrer: event.context.document.referrer
+  });
+});
+
+handleSubscribe("clicked", (event) => {
+    window.dataLayer.push({ 
+      event: 'click', 
+      page_location: event.context.document.location.href, 
+      page_path: event.context.document.location.pathname, 
+      page_referrer: event.context.document.referrer, 
+      page_title: event.context.document.title, 
+      element_id: event.data.element.id, 
+      element_text: event.data.element.textContent, 
+      element_type: event.data.element.tagName, 
+      element_url: event.data.element.href 
+  }); 
+});
+});})(self.webPixelsManager.createShopifyExtend('211517747', 'custom'));
+
+</script>
+
+  </head>
+  <body>
+
+</body></html>

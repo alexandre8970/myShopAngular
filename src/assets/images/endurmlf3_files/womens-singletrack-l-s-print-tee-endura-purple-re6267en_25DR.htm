@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Women's SingleTrack L/S Print Tee - Endura Purple</title>
+    <script src="womens-singletrack-l-s-print-tee-endura-purple-re6267enp_data/s9f5e2762wb720532ap19708c42m93b2bec3m_25DR.js"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+analytics.subscribe('checkout_started', (event) => {
+ // Example for accessing event data
+ const checkout = event.data.checkout;
+
+ if (typeof ometria == 'undefined') window.ometria = {}; 
+ let total_amount = checkout.totalPrice.amount * 100;
+ ometria.raw_data={
+     template: "checkout",
+     order: checkout.order.id,
+     cart_total: total_amount,
+     cart_count: checkout.lineItems.length,
+     cart: [],
+     shop_currency: checkout.currencyCode,
+     customer_email: checkout.email
+ };
+
+checkout.lineItems.forEach(item => {
+     const productId = parseInt(item.variant.product.id);
+     const variantId = parseInt(item.variant.id);
+     const quantity = item.quantity;
+     const linePrice = item.finalLinePrice.amount * 100
+
+     ometria.raw_data.cart.push([productId, variantId, quantity, linePrice])
+ });
+
+ (function () {
+   var url = window.location.protocol + '//cdn.ometria.com/tags/e9d0a777685ceea8.js';
+   setTimeout(function () {
+     var sc = document.createElement('script');
+     sc.src = url;
+     sc.setAttribute('async', 'true');
+     document.getElementsByTagName('head')[0].appendChild(sc);
+   }, 0);
+ })();
+});
+
+analytics.subscribe('checkout_completed', (event) => {
+const checkout = event.data.checkout;
+
+  if (typeof ometria =='undefined') window.ometria ={};
+  ometria.raw_data={
+    template:'confirmation',
+    order: checkout.order.id
+  };
+  (function () {
+    var url = window.location.protocol + '//cdn.ometria.com/tags/e9d0a777685ceea8.js';
+    setTimeout(function () {
+      var sc = document.createElement('script');
+      sc.src = url;
+      sc.setAttribute('async', 'true');
+      document.getElementsByTagName('head')[0].appendChild(sc);
+    }, 0);
+  })();
+});
+
+analytics.subscribe('checkout_contact_info_submitted', (event) => {
+const checkout = event.data.checkout;
+ if (typeof ometria == 'undefined') window.ometria = {};
+  console.log(window.ometria)
+  ometria.raw_data.customer_email = checkout.email;
+  ometria.identify(checkout.email);
+  (function () {
+    var url = window.location.protocol + '//cdn.ometria.com/tags/e9d0a777685ceea8.js';
+    setTimeout(function () {
+      var sc = document.createElement('script');
+      sc.src = url;
+      sc.setAttribute('async', 'true');
+      document.getElementsByTagName('head')[0].appendChild(sc);
+    }, 0);
+  })();
+});
+});})(self.webPixelsManager.createShopifyExtend('204243251', 'custom'));
+
+</script>
+
+  </head>
+  <body>
+
+</body></html>

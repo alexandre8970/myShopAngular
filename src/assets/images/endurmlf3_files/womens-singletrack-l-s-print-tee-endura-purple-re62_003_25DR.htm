@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>Women's SingleTrack L/S Print Tee - Endura Purple</title>
+    <script src="womens-singletrack-l-s-print-tee-endura-purple-re6267enp_data/s9f5e2762wb720532ap19708c42m93b2bec3m_25DR.js"></script>
+
+    <script type="text/javascript">
+  (function(shopify) {shopify.extend('WebPixel::Render', function(api) {
+var analytics=api.analytics,browser=api.browser,init=api.init;
+analytics.subscribe("checkout_completed", function (e) {
+  window.usi_shopify_data = e.data;
+  window.USI_orderID = e.data.checkout.order.id;
+  window.USI_orderAmt = e.data.checkout.subtotalPrice.amount;
+  window.USI_currency = e.data.checkout.currencyCode;
+
+  var marketHandleRaw = e?.data?.checkout?.localization?.market?.handle || "";
+  var market = String(marketHandleRaw).toLowerCase();
+
+  var languageRaw = e?.data?.checkout?.localization?.language?.isoCode || "";
+  var langMatch = String(languageRaw).match(/^([a-z]{2})(?:-([a-z]{2}))?$/i);
+  var language = langMatch ? langMatch[1].toLowerCase() : "";
+  
+  if (market === "gb") market = "uk";
+
+  // Add more markets as needed
+  var pixelByMarket = {
+    uk: "https://www.upsellit.com/active/endura.jsp",
+    us: "https://www.upsellit.com/active/enduraus.jsp",
+    eu: "https://www.upsellit.com/active/endurade.jsp"
+  };
+
+  var pixelUrl = null;
+  if (market == "eu") {
+    if (language == "de") pixelUrl = pixelByMarket[market];
+  } else {
+    pixelUrl = pixelByMarket[market];
+  }
+
+  console.log("USI - checkout_completed market:", market, "pixelUrl:", pixelUrl);
+
+  console.log(`Pixel URL — ${pixelUrl}`)
+  if (pixelUrl) {
+    var t = document.createElement("script");
+    t.type = "text/javascript";
+    t.async = true;
+    t.src = pixelUrl;
+    document.getElementsByTagName("head")[0].appendChild(t);
+  }
+});
+
+
+analytics.subscribe("all_events", function (e) {
+  function normalize(v) {
+    return v ? String(v).toLowerCase() : "";
+  }
+
+  function toMarketKey(value) {
+    var key = normalize(value);
+    if (key === "gb") return "uk";
+    if (key === "uk" || key === "us" || key === "eu") return key;
+    return "";
+  }
+
+  function getMarketFromAllPagesContext(evt) {
+    var pathname = normalize(evt?.context?.document?.location?.pathname); // /en-us, /fr-fr, etc.
+    var hostname = normalize(evt?.context?.document?.location?.hostname);
+
+    // 1) Host fallback (production domains)
+    if (hostname.indexOf("us.endurasport.com") > -1) return "us";
+    if (hostname.indexOf("eu.endurasport.com") > -1) return "eu";
+    if (hostname.indexOf("www.endurasport.com") > -1) return "uk";
+
+    // 2) Pathname fallback
+    if (pathname === "/" || pathname === "") return "uk";
+
+    // Parse first segment as locale: /en-us, /de-de, /fr-fr
+    var firstSeg = pathname.split("/")[1] || ""; // "en-us"
+
+    var localeMatch = firstSeg.match(/^([a-z]{2})(?:-([a-z]{2}))?$/i);
+    if (localeMatch) {
+      var region = (localeMatch[2] || "").toLowerCase();
+      var language = (localeMatch[1] || "").toLowerCase();
+
+      // Use locale region when present (en-us -> us, en-gb -> uk, en-ca -> ca)
+      if (region) {
+        var regionMarket = toMarketKey(region);
+
+        if (regionMarket) {
+          if (regionMarket == 'eu') {
+            if (language == 'de') return regionMarket
+          } else {
+            return regionMarket;
+          }
+        }
+
+      }
+    }
+
+    return "";
+  }
+
+  var marketHandle = getMarketFromAllPagesContext(e);
+  window.USI_market_handle = marketHandle;
+
+  // Add more markets as needed
+  var pixelByMarket = {
+    uk: "https://www.upsellit.com/active/endura.jsp",
+    us: "https://www.upsellit.com/active/enduraus.jsp",
+    eu: "https://www.upsellit.com/active/endurade.jsp"
+  };
+
+  var pixelUrl = pixelByMarket[marketHandle];
+
+  console.log("USI - marketHandle:", marketHandle, "pixelUrl:", pixelUrl);
+
+  var enrichedEvent = Object.assign({}, e, {
+    usiMarketHandle: marketHandle
+  });
+
+  if (typeof init != "undefined") {
+    window.usi_shopify_init = init;
+    window.usi_shopify_event = enrichedEvent;
+  }
+
+  window.usi_shopify_handle_event = function (evt, t) {
+    if (typeof usi_app != "undefined" && typeof usi_app.handle_shopify == "function") {
+      usi_app.handle_shopify(evt, t);
+    } else {
+      setTimeout(function () {
+        window.usi_shopify_handle_event(evt, t);
+      }, 500);
+    }
+  };
+
+  console.log(`Pixel URL — ${pixelUrl}`)
+  if (pixelUrl && window.usi_loading === void 0) {
+    window.usi_loading = true;
+    var t = document.createElement("script");
+    t.type = "text/javascript";
+    t.async = true;
+    t.src = pixelUrl;
+    document.getElementsByTagName("head")[0].appendChild(t);
+  }
+
+  window.usi_shopify_handle_event(enrichedEvent, init);
+});
+});})(self.webPixelsManager.createShopifyExtend('204308787', 'custom'));
+
+</script>
+
+  <script type="text/javascript" async="" src="endura_25DR.jsp"></script></head>
+  <body>
+
+</body></html>

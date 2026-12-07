@@ -1,0 +1,1 @@
+import{D as e}from"./drawer.js?v=95e623b949";import"./_focus.PPcZROwu.js?v=26c26717ad";import"./_bodyLock.DNj-PJ_S.js?v=edf71ed5ac";class r extends e{constructor(){super()}}customElements.get("specifications-drawer")||customElements.define("specifications-drawer",r);

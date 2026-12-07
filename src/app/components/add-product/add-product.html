@@ -1,0 +1,38 @@
+<form id="formProduct" class="form" #productForm="ngForm" (ngSubmit)="addOrEditProduct(productForm)">
+    <h2>{{ productID ? 'Modifier Produit': 'Ajout Produit'}}</h2>
+
+    <div>
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" [(ngModel)]="product.name" name="name" #productName="ngModel"
+            placeholder="Le nom de votre produit" required minlength="4">
+        <!-- Msg d'Erreur -->
+        @if (productName.invalid && (productName.touched || productName.dirty)) {
+        @if (productName.errors?.['required']) {
+        <div class="text-danger">
+            Ce champ est obligatoire
+        </div>
+        } @else if (productName.errors?.['minlength']) {
+        <div class="text-danger">
+            Il faut entrer au moins 4 caractères
+        </div>
+        }
+        }
+    </div>
+
+    <div>
+        <label for="prix">Prix :</label>
+        <input type="number" [(ngModel)]="product.price" name="price" id="prix" required>
+    </div>
+    <div>
+        <label for="description">description :</label>
+        <textarea rows="2" id="description" [(ngModel)]="product.description" name="description"
+            placeholder="Votre description" required></textarea>
+    </div>
+    <div>
+        <label for="imgURL">ImgURL :</label>
+        <input type="text" id="imgURL" [(ngModel)]="product.imgURL" name="imgURL" placeholder="L'image de votre produit"
+            required>
+    </div>
+
+    <button type="submit">{{ productID ? 'Modifier': 'Ajouter'}}</button>
+</form>
